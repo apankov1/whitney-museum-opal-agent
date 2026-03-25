@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "agent_type": "workflow",
+  "name": "Whitney Exhibition Content Pipeline",
+  "description": "End-to-end workflow for exhibition content creation at the Whitney Museum. Takes a curatorial brief, generates a full content package (wall text, web copy, email, social), runs brand voice and accessibility checks, and returns an approved package or revision requirements.",
+  "version": "1.0.0",
+  "agent_id": "whitney_exhibition_content_pipeline",
+  "objective": "Generate publication-ready exhibition content that meets Whitney brand voice and accessibility standards",
+  "plan": "",
+  "is_active": true,
+  "is_deleted": false,
+  "agent_metadata": {
+    "nodes": [
+      {
+        "id": "trigger-input",
+        "measured": { "width": 248, "height": 108 },
+        "position": { "x": 0, "y": 0 }
+      },
+      {
+        "id": "step-content-writer",
+        "measured": { "width": 248, "height": 108 },
+        "position": { "x": 400, "y": 0 }
+      },
+      {
+        "id": "step-content-reviewer",
+        "measured": { "width": 248, "height": 108 },
+        "position": { "x": 800, "y": 0 }
+      }
+    ]
+  },
+  "internal_version": 1,
+  "steps": [
+    {
+      "step_id": "step-content-writer",
+      "step_type": "specialized",
+      "name": "Generate Exhibition Content",
+      "description": "Takes the curatorial brief and generates all four content types: gallery wall text, website landing page, email announcement, and social media posts",
+      "agent_id": "whitney_content_writer",
+      "parameters_schema": {},
+      "next_step_id": "step-content-reviewer",
+      "timeout_seconds": 3600
+    },
+    {
+      "step_id": "step-content-reviewer",
+      "step_type": "specialized",
+      "name": "Review Content Quality",
+      "description": "Runs brand voice checks and accessibility checks on all generated content using external tools, produces a consolidated review with pass/fail verdicts",
+      "agent_id": "whitney_content_reviewer",
+      "parameters_schema": {},
+      "next_step_id": null,
+      "timeout_seconds": 3600
+    }
+  ],
+  "specialized_agents_required": [
+    "whitney_content_writer",
+    "whitney_content_reviewer"
+  ],
+  "triggers": [
+    {
+      "trigger_id": "trigger-input",
+      "trigger_type": "message",
+      "name": "Exhibition Brief Input",
+      "description": "Triggered when a user provides exhibition details for content generation",
+      "is_active": true
+    }
+  ]
+}

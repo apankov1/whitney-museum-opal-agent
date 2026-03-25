@@ -1,0 +1,10 @@
+name = "whitney-content-tools"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+
+# Account ID is intentionally omitted — set via CLOUDFLARE_ACCOUNT_ID env var
+# or wrangler will prompt interactively during `wrangler deploy`.
+
+# Future secrets (add via `wrangler secret put SECRET_NAME`):
+# [vars]
+# PUBLIC_CONFIG = "value"  # non-secret config only
